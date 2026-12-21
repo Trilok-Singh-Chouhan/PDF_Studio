@@ -15,7 +15,7 @@ A modular, production-grade desktop PDF utility application built with **Python*
 1. **File Management** — Merge (with reorder up/down), Split every page, Extract page range, Split into chunks.
 2. **Page Management** — Rotate, Delete specific pages, Crop margins (in points), Watermark/Stamp overlay.
 3. **Extract & Export** — Extract text (preview & save `.txt`), Extract embedded images, Extract attachments.
-4. **PDF to Excel (v2.1.0)** — High-volume streaming PDF to `.xlsx` / `.csv` converter built for massive page counts (50k, 100k, 500k, 1M+ pages) with low RAM usage and automatic sheet sharding.
+4. **(will be)PDF to Excel (v2.1.0)** — High-volume streaming PDF to `.xlsx` / `.csv` converter built for massive page counts (50k, 100k, 500k, 1M+ pages) with low RAM usage and automatic sheet sharding.
 5. **Security** — AES-256 Encryption (User/Owner passwords) & Decryption.
 6. **Properties** — View & edit PDF Metadata (`Title`, `Author`, `Subject`, `Keywords`).
 7. **Forms** — Auto-detect & fill interactive PDF text form fields.
