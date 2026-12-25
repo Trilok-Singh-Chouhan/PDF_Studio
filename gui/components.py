@@ -10,7 +10,6 @@ except Exception:
 
 
 class FilePickerRow(ctk.CTkFrame):
-    """Reusable PDF file selector with label, entry, and browse button."""
     def __init__(self, master, label: str = "Source PDF:", on_select=None, **kwargs):
         super().__init__(master, fg_color="transparent", **kwargs)
         self.on_select = on_select
@@ -36,7 +35,6 @@ class FilePickerRow(ctk.CTkFrame):
 
 
 class PreviewCard(ctk.CTkFrame):
-    """Renders a live thumbnail of page 1 using pypdfium2 if available."""
     def __init__(self, master, **kwargs):
         super().__init__(master, corner_radius=12, **kwargs)
         ctk.CTkLabel(self, text="Document Preview", font=ctk.CTkFont(size=13, weight="bold")).pack(pady=(10, 4))
@@ -64,7 +62,7 @@ class PreviewCard(ctk.CTkFrame):
             pil_img.thumbnail((180, 230))
             self._current_ctk_img = ctk.CTkImage(light_image=pil_img, dark_image=pil_img, size=pil_img.size)
             self.img_label.configure(image=self._current_ctk_img, text="")
-            self.info_label.configure(text=f"{num_pages} page(s)")
+            self.info_label.configure(text=f"{num_pages:,} page(s)")
             doc.close()
         except Exception as e:
             self.img_label.configure(image=None, text="Preview unavailable")
