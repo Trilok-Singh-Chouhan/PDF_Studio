@@ -7,7 +7,6 @@ from gui.components import PreviewCard
 from gui.views.file_view import FileView
 from gui.views.page_view import PageView
 from gui.views.extract_view import ExtractView
-from gui.views.excel_view import ExcelView
 from gui.views.security_view import SecurityView
 from gui.views.properties_view import PropertiesView
 from gui.views.forms_view import FormsView
@@ -21,9 +20,9 @@ ctk.set_default_color_theme("blue")
 class PDFStudioProApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.title("PDF Studio Pro v2.1.0 — Desktop PDF Workbench")
-        self.geometry("1160x720")
-        self.minsize(980, 620)
+        self.title("PDF Studio Pro v1.1.0 — Desktop PDF Workbench")
+        self.geometry("1120x700")
+        self.minsize(960, 600)
         self.logger = logging.getLogger("pdf_studio_pro")
 
         self.grid_columnconfigure(1, weight=1)
@@ -35,14 +34,13 @@ class PDFStudioProApp(ctk.CTk):
         self.sidebar.grid_propagate(False)
 
         ctk.CTkLabel(self.sidebar, text="PDF Studio Pro", font=ctk.CTkFont(size=20, weight="bold")).pack(pady=(22, 2))
-        ctk.CTkLabel(self.sidebar, text="Capstone Edition v2.1.0", font=ctk.CTkFont(size=11), text_color="gray").pack(pady=(0, 18))
+        ctk.CTkLabel(self.sidebar, text="Capstone Edition v1.1.0", font=ctk.CTkFont(size=11), text_color="gray").pack(pady=(0, 18))
 
         self.nav_buttons: dict[str, ctk.CTkButton] = {}
         nav_items = [
             ("file", "File Management", FileView),
             ("page", "Page Management", PageView),
             ("extract", "Extract & Export", ExtractView),
-            ("excel", "PDF to Excel", ExcelView),
             ("security", "Security", SecurityView),
             ("properties", "Properties", PropertiesView),
             ("forms", "PDF Forms", FormsView),
@@ -76,7 +74,7 @@ class PDFStudioProApp(ctk.CTk):
             self.nav_buttons[key] = btn
             self.views[key] = view_cls(self.content, app=self)
 
-        # Theme switcher
+        # Theme switcher at bottom of sidebar
         theme_frame = ctk.CTkFrame(self.sidebar, fg_color="transparent")
         theme_frame.pack(side="bottom", fill="x", padx=16, pady=16)
         ctk.CTkLabel(theme_frame, text="Theme:", font=ctk.CTkFont(size=12)).pack(side="left")

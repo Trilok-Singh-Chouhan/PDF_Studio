@@ -8,6 +8,7 @@ def run_in_background(
     on_error: Callable[[Exception], None] | None = None,
     widget=None,
 ) -> threading.Thread:
+    """Runs a blocking function in a daemon thread and schedules callbacks on the Tk main loop."""
     def worker():
         try:
             result = target()

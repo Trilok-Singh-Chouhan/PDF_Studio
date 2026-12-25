@@ -3,7 +3,8 @@ from pypdf import PdfReader, PdfWriter
 
 
 def get_page_count(input_path: str) -> int:
-    return len(PdfReader(input_path).pages)
+    reader = PdfReader(input_path)
+    return len(reader.pages)
 
 
 def merge_pdfs(input_paths: list[str], output_path: str) -> int:
@@ -24,6 +25,7 @@ def split_into_individual_pages(input_path: str, output_dir: str) -> int:
     out_folder = Path(output_dir)
     out_folder.mkdir(parents=True, exist_ok=True)
     stem = Path(input_path).stem
+
     for idx, page in enumerate(reader.pages):
         writer = PdfWriter()
         writer.add_page(page)
@@ -33,6 +35,7 @@ def split_into_individual_pages(input_path: str, output_dir: str) -> int:
 
 
 def split_by_range(input_path: str, output_path: str, start_page: int, end_page: int) -> int:
+    """1-based inclusive page range."""
     reader = PdfReader(input_path)
     writer = PdfWriter()
     total = len(reader.pages)
@@ -56,6 +59,7 @@ def split_into_chunks(input_path: str, output_dir: str, chunk_size: int) -> int:
     stem = Path(input_path).stem
     total = len(reader.pages)
     count = 0
+
     for start in range(0, total, chunk_size):
         writer = PdfWriter()
         end = min(start + chunk_size, total)

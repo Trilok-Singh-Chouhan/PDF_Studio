@@ -1,11 +1,12 @@
 @echo off
-title PDF Studio Pro v2.1.0
+title PDF Studio Pro v1.1.0
 color 0B
 echo ==========================================
-echo      PDF Studio Pro v2.1.0 - Launcher
+echo      PDF Studio Pro v1.1.0 - Launcher
 echo ==========================================
 echo.
 
+:: Switch to the folder where this .bat file is located
 cd /d "%~dp0"
 
 echo [1/2] Installing / verifying dependencies...
@@ -18,7 +19,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo [2/2] Launching PDF Studio Pro v2.1.0...
+echo [2/2] Launching PDF Studio Pro v1.1.0...
 python main.py
 
 if errorlevel 1 (
