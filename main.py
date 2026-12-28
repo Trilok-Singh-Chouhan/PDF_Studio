@@ -9,7 +9,7 @@ from gui.app import PDFStudioProApp
 
 def main():
     logger = setup_logger()
-    logger.info("Starting PDF Studio Pro v2.1.0...")
+    logger.info("Starting PDF Studio Pro v2.2.1 (Matte Velvet Dark)...")
     app = PDFStudioProApp()
     app.mainloop()
 
